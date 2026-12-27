@@ -65,7 +65,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
         <div className="grid grid-cols-2 gap-3">
           <a
             href={`tel:${contactInfo.phoneRaw}`}
-            className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#c59b6d] hover:bg-[#b68a5c] text-white font-bold text-sm shadow-md transition-colors"
+            className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#8f6235] hover:bg-[#7b532b] text-white font-bold text-sm shadow-md transition-colors"
           >
             <Phone className="w-4 h-4 fill-white" />
             <span>Call Now</span>

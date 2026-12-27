@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { MapPin, Clock } from 'lucide-react';
-import { contactInfo } from '../../data/companyData';
+import { contactInfo, socialLinks } from '../../data/companyData';
 
 export const Footer: React.FC = () => {
   const location = useLocation();
@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#07111e] text-slate-300 pt-12 pb-20 sm:pb-24 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-10 border-b border-slate-800/80">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 pb-10 border-b border-slate-800/80">
           {/* Logo & Tagline */}
           <Link
             to="/"
@@ -57,6 +57,27 @@ export const Footer: React.FC = () => {
               </a>
             ))}
           </nav>
+
+          {/* Social Media Links */}
+          <div className="flex items-center gap-2.5">
+            {socialLinks.map((social) => (
+              <a
+                key={social.name}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                title={social.name}
+                className="w-9 h-9 rounded-full bg-slate-900 border border-slate-700/80 hover:border-[#b68a5c] p-1.5 flex items-center justify-center hover:scale-110 transition-all duration-200 group"
+              >
+                <img
+                  src={social.icon}
+                  alt={social.name}
+                  className="w-full h-full object-contain rounded-full group-hover:brightness-110 transition-all"
+                />
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* Office Address & Timings Strip */}
@@ -87,13 +108,13 @@ export const Footer: React.FC = () => {
               href="https://dreamclick.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center bg-white px-2.5 py-1 rounded-lg border border-slate-700/60 hover:border-sky-400 shadow-sm transition-all duration-200"
+              className="group inline-flex items-center justify-center"
               title="Dream Click Growth Solutions — We Build Digital Possibilities"
             >
               <img
                 src="/images/dream-click-logo.png"
                 alt="Dream Click Growth Solutions — We Build Digital Possibilities"
-                className="h-8 sm:h-9 w-auto object-contain block transition-transform duration-200 group-hover:scale-105"
+                className="h-8 sm:h-9 w-auto object-contain block brightness-105 contrast-125 grayscale invert mix-blend-screen opacity-60 group-hover:opacity-85 transition-opacity duration-200"
               />
             </a>
           </div>

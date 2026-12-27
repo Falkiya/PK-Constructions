@@ -96,8 +96,8 @@ export const Header: React.FC = () => {
                   onClick={(e) => scrollToSection(e, link.id)}
                   className={`text-[14px] lg:text-[15px] transition-colors py-1 ${
                     isActive
-                      ? 'text-[#b68a5c] font-semibold'
-                      : 'text-slate-800 hover:text-[#b68a5c] font-medium'
+                      ? 'text-[#8f6235] font-semibold'
+                      : 'text-slate-800 hover:text-[#8f6235] font-medium'
                   }`}
                 >
                   {link.label}
@@ -110,7 +110,7 @@ export const Header: React.FC = () => {
           <div className="hidden sm:flex items-center">
             <a
               href={`tel:${contactInfo.phoneRaw}`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#b68a5c] hover:bg-[#a67c4e] text-white text-sm font-medium shadow-sm transition-all duration-200"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#8f6235] hover:bg-[#7b532b] text-white text-sm font-medium shadow-sm transition-all duration-200"
             >
               <Phone className="w-3.5 h-3.5 fill-white" />
               <span>Call Now</span>
@@ -121,7 +121,7 @@ export const Header: React.FC = () => {
           <div className="flex items-center gap-2 md:hidden">
             <a
               href={`tel:${contactInfo.phoneRaw}`}
-              className="p-2 rounded-lg bg-[#b68a5c] text-white"
+              className="p-2 rounded-lg bg-[#8f6235] text-white"
               aria-label="Call Now"
             >
               <Phone className="w-3.5 h-3.5 fill-white" />

@@ -178,7 +178,7 @@ export const HomePage: React.FC = () => {
         </div>
 
         {/* Foreground Content */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-20 w-full">
+        <div className="max-w-7xl mx-auto px-14 sm:px-20 2xl:px-8 py-16 sm:py-24 relative z-20 w-full">
           <div className="max-w-2xl text-left space-y-5">
             
             {/* Eyebrow */}
@@ -201,7 +201,7 @@ export const HomePage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#b68a5c] hover:bg-[#a67c4e] text-white font-medium text-sm transition-all shadow-md"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#8f6235] hover:bg-[#7b532b] text-white font-medium text-sm transition-all shadow-md"
               >
                 <span>Explore Projects</span>
                 <ArrowRight className="w-4 h-4" />
@@ -227,7 +227,7 @@ export const HomePage: React.FC = () => {
             <div className="pt-6 border-t border-white/15 grid grid-cols-3 gap-4 max-w-lg">
               <div>
                 <div className="text-lg sm:text-xl font-bold text-[#c59b6d]">25+</div>
-                <div className="text-[11px] text-slate-300">Years Experience <span className="text-[9px] text-slate-400 block">[Company-Reported]</span></div>
+                <div className="text-[11px] text-slate-300">Years Experience <span className="text-[9px] text-slate-400 block">Over 25 years of building trust</span></div>
               </div>
               <div>
                 <div className="text-lg sm:text-xl font-bold text-white">Verified</div>
@@ -247,7 +247,7 @@ export const HomePage: React.FC = () => {
           type="button"
           onClick={prevSlide}
           aria-label="Previous slide"
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 border border-white/20 flex items-center justify-center text-white transition-colors"
+          className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-black/70 border border-white/20 flex items-center justify-center text-white transition-colors"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
@@ -255,23 +255,27 @@ export const HomePage: React.FC = () => {
           type="button"
           onClick={nextSlide}
           aria-label="Next slide"
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/70 border border-white/20 flex items-center justify-center text-white transition-colors"
+          className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-black/70 border border-white/20 flex items-center justify-center text-white transition-colors"
         >
           <ChevronRight className="w-5 h-5" />
         </button>
 
         {/* Slide Dots */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1">
           {heroSlides.map((_, idx) => (
             <button
               key={idx}
               type="button"
               onClick={() => setCurrentSlide(idx)}
               aria-label={`Go to slide ${idx + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                idx === currentSlide ? 'w-6 bg-[#b68a5c]' : 'w-2 bg-white/40'
-              }`}
-            />
+              className="group min-w-[24px] h-6 px-1 flex items-center justify-center focus:outline-none"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all duration-300 ${
+                  idx === currentSlide ? 'w-6 bg-[#b68a5c]' : 'w-2 bg-white/40 group-hover:bg-white/70'
+                }`}
+              />
+            </button>
           ))}
         </div>
       </section>
@@ -285,7 +289,7 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
             {/* Left Story */}
             <div className="lg:col-span-7 space-y-5 text-left">
-              <span className="text-xs font-semibold tracking-widest uppercase text-[#b68a5c] block">
+              <span className="text-xs font-semibold tracking-widest uppercase text-[#8f6235] block">
                 ABOUT PK DEVELOPERS
               </span>
               <h2 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 tracking-tight leading-tight">
@@ -303,7 +307,7 @@ export const HomePage: React.FC = () => {
                   to="/about"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold uppercase tracking-wider transition-colors"
                 >
-                  <span>Know More About Us</span>
+                  <span>Learn more about us</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -328,7 +332,7 @@ export const HomePage: React.FC = () => {
           {/* 4 Service Principles */}
           <div className="pt-10 border-t border-slate-100">
             <div className="text-center max-w-3xl mx-auto mb-10">
-              <span className="text-xs font-semibold tracking-widest uppercase text-[#b68a5c] block mb-1">
+              <span className="text-xs font-semibold tracking-widest uppercase text-[#8f6235] block mb-1">
                 OUR SERVICE PRINCIPLES
               </span>
               <h3 className="text-2xl sm:text-3xl font-serif font-bold text-slate-900">
@@ -337,8 +341,8 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
-              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-[#b68a5c]/50 transition-all">
-                <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 text-[#b68a5c] flex items-center justify-center mb-5 shadow-2xs">
+              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-[#8f6235]/50 transition-all">
+                <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 text-[#8f6235] flex items-center justify-center mb-5 shadow-2xs">
                   <FileText className="w-6 h-6" />
                 </div>
                 <h4 className="text-base font-bold text-slate-900 mb-2">Project Information</h4>
@@ -347,18 +351,18 @@ export const HomePage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-[#b68a5c]/50 transition-all">
-                <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 text-[#b68a5c] flex items-center justify-center mb-5 shadow-2xs">
+              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-[#8f6235]/50 transition-all">
+                <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 text-[#8f6235] flex items-center justify-center mb-5 shadow-2xs">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <h4 className="text-base font-bold text-slate-900 mb-2">Transparent Communication</h4>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Receive clear answers about plot dimensions, road widths, available documentation, and transparent pricing terms without middle-agent layers.
+                  Receive clear answers about plot dimensions, road widths, documentation, and pricing directly with no middleman.
                 </p>
               </div>
 
-              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-[#b68a5c]/50 transition-all">
-                <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 text-[#b68a5c] flex items-center justify-center mb-5 shadow-2xs">
+              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-[#8f6235]/50 transition-all">
+                <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 text-[#8f6235] flex items-center justify-center mb-5 shadow-2xs">
                   <Compass className="w-6 h-6" />
                 </div>
                 <h4 className="text-base font-bold text-slate-900 mb-2">Project-Specific Guidance</h4>
@@ -367,8 +371,8 @@ export const HomePage: React.FC = () => {
                 </p>
               </div>
 
-              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-[#b68a5c]/50 transition-all">
-                <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 text-[#b68a5c] flex items-center justify-center mb-5 shadow-2xs">
+              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-[#8f6235]/50 transition-all">
+                <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 text-[#8f6235] flex items-center justify-center mb-5 shadow-2xs">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
                 <h4 className="text-base font-bold text-slate-900 mb-2">Informed Decisions</h4>
@@ -391,20 +395,20 @@ export const HomePage: React.FC = () => {
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 text-left">
             <div>
-              <span className="text-xs font-semibold tracking-widest uppercase text-[#b68a5c] block mb-1">
+              <span className="text-xs font-semibold tracking-widest uppercase text-[#8f6235] block mb-1">
                 OUR DEVELOPMENTS
               </span>
               <h2 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 tracking-tight">
                 Ongoing &amp; Featured Projects
               </h2>
               <p className="mt-2 text-sm text-slate-600 max-w-xl">
-                Discover our projects and review the available details to find an option that matches your requirements.
+                Explore our plotted developments, luxury villas, and event venues across Mandya and Mysuru.
               </p>
             </div>
             <div>
               <Link
                 to="/projects"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-800 hover:text-[#b68a5c] transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-800 hover:text-[#8f6235] transition-colors"
               >
                 <span>View Full Portfolio</span>
                 <ArrowRight className="w-4 h-4" />
@@ -431,15 +435,15 @@ export const HomePage: React.FC = () => {
               </Link>
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <Link to="/projects/pk-green-town-phase-2" className="text-lg font-bold text-slate-900 mb-1 hover:text-[#b68a5c] transition-colors block">
+                  <Link to="/projects/pk-green-town-phase-2" className="text-lg font-bold text-slate-900 mb-1 hover:text-[#8f6235] transition-colors block">
                     PK Green Town (Phase-2)
                   </Link>
                   <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-2.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#b68a5c] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#8f6235] shrink-0" />
                     <span>Belvadi, Srirangapatna, Mandya</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed mb-3">
-                    Residential plotted development offering 20x30, 20x40, and 30x40 plots at Sy No. 182/1 with 40ft central road, water, and power infrastructure.
+                    Residential plotted development offering 20x30, 20x40, and 30x40 plots (Survey No. 182/1) with a 40ft central road, water, and power infrastructure.
                   </p>
                   <div className="flex flex-wrap gap-1 text-[11px] font-medium text-slate-700 mb-4">
                     <span className="px-2 py-0.5 bg-slate-100 rounded">89 Total Plots</span>
@@ -448,7 +452,7 @@ export const HomePage: React.FC = () => {
                 </div>
                 <Link
                   to="/projects/pk-green-town-phase-2"
-                  className="text-xs font-bold text-[#b68a5c] hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-bold text-[#8f6235] hover:underline inline-flex items-center gap-1"
                 >
                   <span>View Project Details</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -473,11 +477,11 @@ export const HomePage: React.FC = () => {
               </Link>
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <Link to="/projects/pk-vip-gallery" className="text-lg font-bold text-slate-900 mb-1 hover:text-[#b68a5c] transition-colors block">
+                  <Link to="/projects/pk-vip-gallery" className="text-lg font-bold text-slate-900 mb-1 hover:text-[#8f6235] transition-colors block">
                     PK VIP Gallery
                   </Link>
                   <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-2.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#b68a5c] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#8f6235] shrink-0" />
                     <span>Belvadi, Srirangapatna, Mandya</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed mb-3">
@@ -490,7 +494,7 @@ export const HomePage: React.FC = () => {
                 </div>
                 <Link
                   to="/projects/pk-vip-gallery"
-                  className="text-xs font-bold text-[#b68a5c] hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-bold text-[#8f6235] hover:underline inline-flex items-center gap-1"
                 >
                   <span>View Project Details</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -514,11 +518,11 @@ export const HomePage: React.FC = () => {
               </Link>
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <Link to="/projects/pk-signature-luxury-villa" className="text-lg font-bold text-slate-900 mb-1 hover:text-[#b68a5c] transition-colors block">
+                  <Link to="/projects/pk-signature-luxury-villa" className="text-lg font-bold text-slate-900 mb-1 hover:text-[#8f6235] transition-colors block">
                     PK Signature Luxury Villa
                   </Link>
                   <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-2.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#b68a5c] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#8f6235] shrink-0" />
                     <span>Mandya / Mysuru Corridor</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed mb-3">
@@ -531,7 +535,7 @@ export const HomePage: React.FC = () => {
                 </div>
                 <Link
                   to="/projects/pk-signature-luxury-villa"
-                  className="text-xs font-bold text-[#b68a5c] hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-bold text-[#8f6235] hover:underline inline-flex items-center gap-1"
                 >
                   <span>View Project Details</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -555,11 +559,11 @@ export const HomePage: React.FC = () => {
               </Link>
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <Link to="/projects/pk-community-hall-events" className="text-lg font-bold text-slate-900 mb-1 hover:text-[#b68a5c] transition-colors block">
+                  <Link to="/projects/pk-community-hall-events" className="text-lg font-bold text-slate-900 mb-1 hover:text-[#8f6235] transition-colors block">
                     PK Community Hall &amp; Events
                   </Link>
                   <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-2.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#b68a5c] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#8f6235] shrink-0" />
                     <span>Srirangapatna / Mandya</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed mb-3">
@@ -572,7 +576,7 @@ export const HomePage: React.FC = () => {
                 </div>
                 <Link
                   to="/projects/pk-community-hall-events"
-                  className="text-xs font-bold text-[#b68a5c] hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-bold text-[#8f6235] hover:underline inline-flex items-center gap-1"
                 >
                   <span>View Project Details</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -620,7 +624,7 @@ export const HomePage: React.FC = () => {
                 40ft &amp; 28ft Asphalt Roads
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Generous 40-foot wide central spine and 28ft / 22ft cross avenues with concrete kerbing, smooth turning radiuses, and pedestrian walkways.
+                Generous 40-foot main spine and 28-foot cross avenues with concrete kerbing, smooth turning radii, and pedestrian walkways.
               </p>
             </div>
 
@@ -685,7 +689,7 @@ export const HomePage: React.FC = () => {
                 Avenue Plantation &amp; Green Spaces
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Mature shaded avenue tree plantations lining main corridors, roadside green berms, and reserved open lung spaces for eco-friendly living.
+                Mature shade trees lining main corridors, roadside green berms, and open green spaces for peaceful community living.
               </p>
             </div>
 
@@ -695,11 +699,11 @@ export const HomePage: React.FC = () => {
           <div className="mt-12 p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
             <div>
               <div className="text-sm font-bold text-white">Inspect Layout Amenities On-Site</div>
-              <div className="text-xs text-slate-300 mt-0.5">We arrange guided physical site inspections 7 days a week to review roads, water lines, and plot stones.</div>
+              <div className="text-xs text-slate-300 mt-0.5">We arrange guided site visits 7 days a week to inspect roads, utilities, and plot boundaries.</div>
             </div>
             <a
               href="#enquiry"
-              className="shrink-0 px-6 py-2.5 rounded-lg bg-[#b68a5c] hover:bg-[#a67c4e] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
+              className="shrink-0 px-6 py-2.5 rounded-lg bg-[#8f6235] hover:bg-[#7b532b] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
             >
               Book Site Visit
             </a>
@@ -718,7 +722,7 @@ export const HomePage: React.FC = () => {
             {/* Left Column: Office Details */}
             <div className="lg:col-span-6 space-y-6 text-left">
               <div>
-                <span className="text-xs font-semibold tracking-widest uppercase text-[#b68a5c] block mb-1">
+                <span className="text-xs font-semibold tracking-widest uppercase text-[#8f6235] block mb-1">
                   HEAD OFFICE
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 tracking-tight">
@@ -732,7 +736,7 @@ export const HomePage: React.FC = () => {
               {/* Address Card */}
               <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#fbf7f2] border border-[#e8dccf] flex items-center justify-center text-[#b68a5c] shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#fbf7f2] border border-[#e8dccf] flex items-center justify-center text-[#8f6235] shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
@@ -744,7 +748,7 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3.5 pt-3 border-t border-slate-100">
-                  <div className="w-10 h-10 rounded-xl bg-[#fbf7f2] border border-[#e8dccf] flex items-center justify-center text-[#b68a5c] shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#fbf7f2] border border-[#e8dccf] flex items-center justify-center text-[#8f6235] shrink-0">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
@@ -763,7 +767,7 @@ export const HomePage: React.FC = () => {
                   href="https://maps.google.com/?q=Al+Badar+Circle,+Rajiv+Nagar,+Mysuru,+Karnataka+570019"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#b68a5c] hover:bg-[#a67c4e] text-white text-sm font-medium transition-colors shadow-sm"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#8f6235] hover:bg-[#7b532b] text-white text-sm font-medium transition-colors shadow-sm"
                 >
                   <MapPin className="w-4 h-4" />
                   <span>Get Directions</span>
@@ -771,9 +775,9 @@ export const HomePage: React.FC = () => {
 
                 <a
                   href={`tel:${contactInfo.phoneRaw}`}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 hover:border-[#8f6235] text-sm font-medium transition-colors"
                 >
-                  <Phone className="w-4 h-4 fill-white" />
+                  <Phone className="w-4 h-4 text-[#8f6235]" />
                   <span>Call {contactInfo.phone}</span>
                 </a>
 
@@ -781,10 +785,10 @@ export const HomePage: React.FC = () => {
                   href={`https://wa.me/${contactInfo.whatsapp}?text=Hello%20PK%20Developers,%20I%20would%20like%20to%20visit%20your%20office.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 hover:border-[#8f6235] text-sm font-medium transition-colors"
                 >
                   <img src="/images/social/whatsapp.png" alt="WhatsApp" className="w-4 h-4 object-contain" />
-                  <span>WhatsApp</span>
+                  <span>Chat on WhatsApp</span>
                 </a>
               </div>
 
@@ -802,7 +806,7 @@ export const HomePage: React.FC = () => {
                       rel="noopener noreferrer"
                       aria-label={social.label}
                       title={social.name}
-                      className="w-10 h-10 rounded-full bg-white border border-slate-200 hover:border-[#b68a5c] p-1.5 flex items-center justify-center hover:scale-110 transition-all shadow-2xs group"
+                      className="w-10 h-10 rounded-full bg-white border border-slate-200 hover:border-[#8f6235] p-1.5 flex items-center justify-center hover:scale-110 transition-all shadow-2xs group"
                     >
                       <img
                         src={social.icon}
@@ -847,7 +851,7 @@ export const HomePage: React.FC = () => {
             {/* Left Column: Heading & FAQ Accordion */}
             <div className="lg:col-span-5 space-y-6 text-left">
               <div>
-                <span className="text-xs font-semibold tracking-widest uppercase text-[#b68a5c] block mb-1">
+                <span className="text-xs font-semibold tracking-widest uppercase text-[#8f6235] block mb-1">
                   GET IN TOUCH
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 tracking-tight leading-tight">
@@ -867,7 +871,7 @@ export const HomePage: React.FC = () => {
                 {[
                   {
                     q: 'Where are the active projects located?',
-                    a: 'Our active plotted layouts—PK Green Town Phase-2 and PK VIP Gallery—are located in Belvadi Village, Kasaba Hobli, Srirangapatna Taluk, Mandya, approximately 3 km from the Ring Road.'
+                    a: 'Our active plotted layouts (PK Green Town Phase-2 and PK VIP Gallery) are located in Belvadi Village, Kasaba Hobli, Srirangapatna Taluk, Mandya, approximately 3 km from the Ring Road.'
                   },
                   {
                     q: 'What plot dimensions are available?',
@@ -882,10 +886,10 @@ export const HomePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                      className="w-full flex items-center justify-between p-3.5 text-left font-semibold text-slate-900 text-xs sm:text-sm hover:text-[#b68a5c] transition-colors"
+                      className="w-full flex items-center justify-between p-3.5 text-left font-semibold text-slate-900 text-xs sm:text-sm hover:text-[#8f6235] transition-colors"
                     >
                       <span className="pr-2">{item.q}</span>
-                      <ChevronDown className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${openFaq === idx ? 'rotate-180 text-[#b68a5c]' : ''}`} />
+                      <ChevronDown className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${openFaq === idx ? 'rotate-180 text-[#8f6235]' : ''}`} />
                     </button>
                     {openFaq === idx && (
                       <div className="px-3.5 pb-3.5 text-xs text-slate-600 leading-relaxed border-t border-slate-200/60 pt-2">
@@ -899,11 +903,11 @@ export const HomePage: React.FC = () => {
               {/* Direct Developer Assurances */}
               <div className="pt-2 space-y-2 text-xs text-slate-600">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#b68a5c] shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#8f6235] shrink-0" />
                   <span>Direct developer response without broker commissions</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#b68a5c] shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#8f6235] shrink-0" />
                   <span>On-site layout inspections scheduled 7 days a week</span>
                 </div>
               </div>
@@ -923,7 +927,7 @@ export const HomePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setFormSubmitted(false)}
-                    className="mt-4 px-6 py-2.5 rounded-lg bg-[#b68a5c] hover:bg-[#a67c4e] text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                    className="mt-4 px-6 py-2.5 rounded-lg bg-[#8f6235] hover:bg-[#7b532b] text-white text-xs font-bold uppercase tracking-wider transition-colors"
                   >
                     Send Another Message
                   </button>
@@ -947,7 +951,7 @@ export const HomePage: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        Your Full Name <span className="text-[#b68a5c]">*</span>
+                        Your Full Name <span className="text-[#8f6235]">*</span>
                       </label>
                       <input
                         type="text"
@@ -955,13 +959,13 @@ export const HomePage: React.FC = () => {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Ramesh Kumar"
-                        className="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-[#b68a5c] transition-colors"
+                        className="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-[#8f6235] transition-colors"
                       />
                     </div>
 
                     <div>
                       <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        Phone Number <span className="text-[#b68a5c]">*</span>
+                        Phone Number <span className="text-[#8f6235]">*</span>
                       </label>
                       <input
                         type="tel"
@@ -969,7 +973,7 @@ export const HomePage: React.FC = () => {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="e.g. +91 98765 43210"
-                        className="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-[#b68a5c] transition-colors"
+                        className="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-[#8f6235] transition-colors"
                       />
                     </div>
                   </div>
@@ -984,18 +988,19 @@ export const HomePage: React.FC = () => {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="e.g. name@example.com"
-                        className="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-[#b68a5c] transition-colors"
+                        className="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-[#8f6235] transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        Project of Interest <span className="text-[#b68a5c]">*</span>
+                      <label htmlFor="project-of-interest" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Project of Interest <span className="text-[#8f6235]">*</span>
                       </label>
                       <select
+                        id="project-of-interest"
                         value={formData.project}
                         onChange={(e) => setFormData({ ...formData, project: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-[#b68a5c] transition-colors"
+                        className="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-[#8f6235] transition-colors"
                       >
                         <option value="PK Green Town (Phase-2)">PK Green Town (Phase-2) — Plots</option>
                         <option value="PK VIP Gallery">PK VIP Gallery — 40x60 Plots</option>
@@ -1015,16 +1020,16 @@ export const HomePage: React.FC = () => {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Let us know your preferred plot dimensions, budget, or timeline..."
-                      className="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-[#b68a5c] transition-colors resize-none"
+                      className="w-full px-4 py-2.5 rounded-lg bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-[#8f6235] transition-colors resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3.5 px-6 rounded-lg bg-[#b68a5c] hover:bg-[#a67c4e] text-white font-bold text-sm tracking-wide uppercase transition-all shadow-md disabled:opacity-50"
+                    className="w-full py-3.5 px-6 rounded-lg bg-[#8f6235] hover:bg-[#7b532b] text-white font-bold text-sm tracking-wide uppercase transition-all shadow-md disabled:opacity-50"
                   >
-                    {isSubmitting ? 'Sending Enquiry...' : 'Send Enquiry'}
+                    {isSubmitting ? 'Sending Enquiry...' : 'Get Specifications & Pricing'}
                   </button>
                 </form>
               )}
