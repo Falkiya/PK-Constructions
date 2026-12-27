@@ -101,15 +101,24 @@ export const ProjectsPage: React.FC = () => {
           <p className="mt-6 text-lg sm:text-xl text-slate-200 max-w-3xl mx-auto leading-relaxed">
             A portfolio of verified residential plotted layouts, turnkey custom luxury villas, and commercial event spaces across the Mysuru and Mandya corridors with transparent documentation.
           </p>
+          <div className="mt-8 flex justify-center">
+            <a
+              href="#projects-grid"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#8f6235] hover:bg-[#7b532b] text-white font-medium text-sm transition-all shadow-md"
+            >
+              <span>Explore Properties</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
         </div>
       </section>
 
       {/* FILTER & SEARCH BAR */}
-      <section className="py-6 bg-white border-b border-slate-200 sticky top-[73px] z-30 shadow-sm">
+      <section className="py-5 bg-white border-b border-slate-200 sticky top-[73px] z-30 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
-            {/* Filter Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto w-full lg:w-auto pb-2 lg:pb-0 scrollbar-none">
+          <div className="flex flex-col gap-3.5">
+            {/* Row 1: Category Filter Pills */}
+            <div className="flex items-center gap-2 overflow-x-auto w-full pb-1 scrollbar-none">
               {filterOptions.map((opt) => (
                 <button
                   key={opt}
@@ -126,23 +135,24 @@ export const ProjectsPage: React.FC = () => {
               ))}
             </div>
 
-            {/* Search Input & Sort */}
-            <div className="flex items-center gap-3 w-full lg:w-auto">
-              <div className="relative flex-1 lg:w-64">
+            {/* Row 2: Dedicated Search Input & Sort Dropdown */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full">
+              <div className="relative flex-1">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search project or city..."
-                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-xs focus:outline-none focus:border-blue-500 focus:bg-white transition-colors"
+                  className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:border-blue-500 focus:bg-white transition-colors"
                 />
               </div>
 
               <select
+                aria-label="Sort properties"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs focus:outline-none focus:border-blue-500"
+                className="sm:w-48 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm focus:outline-none focus:border-blue-500"
               >
                 <option value="featured">Featured First</option>
                 <option value="name">Sort by Name</option>
@@ -153,7 +163,7 @@ export const ProjectsPage: React.FC = () => {
       </section>
 
       {/* PROJECTS GRID */}
-      <section className="py-20 bg-slate-50">
+      <section id="projects-grid" className="py-20 bg-slate-50 scroll-mt-44">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {filteredProjects.length === 0 ? (
             <div className="py-20 text-center rounded-2xl bg-white border border-slate-200 p-8 shadow-sm">
@@ -167,10 +177,36 @@ export const ProjectsPage: React.FC = () => {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
+            <div
+              className={`grid grid-cols-1 gap-8 ${
+                filteredProjects.length === 2
+                  ? 'md:grid-cols-2'
+                  : 'md:grid-cols-2 lg:grid-cols-3'
+              }`}
+            >
+              {filteredProjects.map((project, idx) => {
+                const isSingleItem = filteredProjects.length === 1;
+                const isOrphanLg =
+                  filteredProjects.length > 1 &&
+                  filteredProjects.length % 3 === 1 &&
+                  idx === filteredProjects.length - 1;
+                const isFeaturedBanner = isSingleItem || isOrphanLg;
+
+                return (
+                  <div
+                    key={project.id}
+                    className={
+                      isSingleItem
+                        ? 'md:col-span-2 lg:col-span-3'
+                        : isOrphanLg
+                          ? 'lg:col-span-3'
+                          : ''
+                    }
+                  >
+                    <ProjectCard project={project} featuredLayout={isFeaturedBanner} />
+                  </div>
+                );
+              })}
             </div>
           )}
         </div>
