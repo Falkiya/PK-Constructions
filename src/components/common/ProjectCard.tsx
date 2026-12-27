@@ -93,7 +93,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, featuredLayou
             to={`/projects/${project.slug}`}
             className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:text-blue-800 group-hover:translate-x-1 transition-all"
           >
-            <span>View Property</span>
+            <span>{project.category === 'commercial' ? 'View Venue' : 'View Property'}</span>
             <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>

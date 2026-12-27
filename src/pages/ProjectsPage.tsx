@@ -223,7 +223,7 @@ export const ProjectsPage: React.FC = () => {
               <div>
                 <div className="flex items-center gap-2 text-blue-600 text-xs font-bold uppercase tracking-wider mb-2">
                   <Home className="w-4 h-4" />
-                  <span>Dedicated Category</span>
+                  <span>Browse Category</span>
                 </div>
                 <h3 className="text-2xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
                   Residential Projects Portal
@@ -242,7 +242,7 @@ export const ProjectsPage: React.FC = () => {
               <div>
                 <div className="flex items-center gap-2 text-blue-600 text-xs font-bold uppercase tracking-wider mb-2">
                   <Building2 className="w-4 h-4" />
-                  <span>Dedicated Category</span>
+                  <span>Explore Category</span>
                 </div>
                 <h3 className="text-2xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
                   Commercial Projects Portal
@@ -260,7 +260,7 @@ export const ProjectsPage: React.FC = () => {
       {/* CTA */}
       <CTASection
         title="Ready to Build Your Next Landmark?"
-        subtitle="Submit your project details to receive a confidential preliminary civil estimation and architectural study."
+        subtitle="Share your project details to get a preliminary cost estimate and architectural study."
         primaryButtonText="Start Your Project"
         primaryButtonLink="/get-a-quote"
       />
